@@ -2,16 +2,33 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+  });
 
   const navigate = useNavigate();
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    if (email === "admin@gmail.com" && password === "123456") {
-      localStorage.setItem("user", email);
+    if (
+      formData.email === "admin@gmail.com" &&
+      formData.password === "123456"
+    ) {
+      localStorage.setItem("name", formData.name);
+      localStorage.setItem("user", formData.email);
+      localStorage.setItem("password", formData.password);
       navigate("/dashboard");
     } else {
       alert("Invalid email or password!");
@@ -32,6 +49,27 @@ function Login() {
 
         {/* Login Form */}
         <form onSubmit={handleLogin}>
+          {/* Full Name */}
+          <div className="mb-5">
+            <label
+              className="block text-[#D4AF65] text-sm font-semibold mb-2"
+              htmlFor="name"
+            >
+              Full Name
+            </label>
+
+            <input
+              id="name"
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
+            />
+          </div>
+
           {/* Email */}
           <div className="mb-5">
             <label
@@ -42,11 +80,12 @@ function Login() {
             </label>
 
             <input
-              type="email"
               id="email"
+              type="email"
+              name="email"
               placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={formData.email}
+              onChange={handleChange}
               required
               className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
             />
@@ -62,11 +101,12 @@ function Login() {
             </label>
 
             <input
-              type="password"
               id="password"
+              type="password"
+              name="password"
               placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={formData.password}
+              onChange={handleChange}
               required
               className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
             />
