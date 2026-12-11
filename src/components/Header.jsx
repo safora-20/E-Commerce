@@ -1,6 +1,7 @@
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
-const Header = () => {
+export const Header = () => {
   return (
     <nav className="bg-[#111111] px-8 py-5 flex items-center justify-between">
       <h1 className="text-2xl font-bold text-[#D4AF65]">My Store</h1>
@@ -86,4 +87,52 @@ const Header = () => {
   );
 };
 
-export default Header;
+// The Protected Header
+export function HeaderMainApp() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("name");
+    localStorage.removeItem("user");
+    localStorage.removeItem("profilePicture");
+
+    navigate("/login");
+  };
+
+  return (
+    <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-10">
+      <h1 className="text-4xl font-bold text-[#D4AF65]">Dashboard</h1>
+
+      <nav>
+        <ul className="flex flex-wrap items-center gap-4 md:gap-6">
+          <li>
+            <button
+              onClick={() => navigate("/orders")}
+              className="text-gray-300 hover:text-[#D4AF65] transition"
+            >
+              My Orders
+            </button>
+          </li>
+
+          <li>
+            <button
+              onClick={() => navigate("/profile")}
+              className="text-gray-300 hover:text-[#D4AF65] transition"
+            >
+              Profile
+            </button>
+          </li>
+
+          <li>
+            <button
+              onClick={handleLogout}
+              className="bg-[#D4AF65] hover:bg-[#B08D45] text-black font-bold px-5 py-2 rounded-lg transition"
+            >
+              Logout
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}

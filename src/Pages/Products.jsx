@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router";
 
 import api from "../api/ProductAPI";
-import Header from "../components/Header";
+import { Header } from "../components/Header";
 
 const Products = () => {
   const navigate = useNavigate();
