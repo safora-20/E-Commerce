@@ -9,6 +9,7 @@ const Products = () => {
 
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
 
   // Fetch Products
   useEffect(() => {
@@ -22,14 +23,19 @@ const Products = () => {
       });
   }, []);
 
-  // Search Filter Products
   const filterProducts = useMemo(() => {
     console.log("Filtering Products...");
 
     return products.filter((product) => {
-      return product.title.toLowerCase().includes(search.toLowerCase());
+      const searchMatch = product.title
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const categoryMatch = category === "all" || product.category === category;
+
+      return searchMatch && categoryMatch;
     });
-  }, [products, search]);
+  }, [products, search, category]);
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -44,29 +50,44 @@ const Products = () => {
         <p className="text-gray-400 mt-3">Discover our latest collection</p>
 
         {/* Search Input */}
-        <div className="relative w-full max-w-md mx-auto my-6">
-          <input
-            type="text"
-            placeholder="Search for products..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#111111] text-white py-3 pl-4 pr-12 rounded-xl border border-[#B08D45] outline-none focus:ring-2 focus:ring-[#D4AF65] placeholder-gray-400 transition"
-          />
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.8"
-            stroke="currentColor"
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#D4AF65]"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.197 5.197a7.5 7.5 0 0 0 10.606 10.606Z"
+        <div>
+          <div className="relative w-full max-w-md mx-auto my-6">
+            <input
+              type="text"
+              placeholder="Search for products..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-[#111111] text-white py-3 pl-4 pr-12 rounded-xl border border-[#B08D45] outline-none focus:ring-2 focus:ring-[#D4AF65] placeholder-gray-400 transition"
             />
-          </svg>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="1.8"
+              stroke="currentColor"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#D4AF65]"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.197 5.197a7.5 7.5 0 0 0 10.606 10.606Z"
+              />
+            </svg>
+          </div>
+          <div>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full max-w-md mx-auto mt-4 block p-3 rounded-xl text-amber-300 border-1 border-amber-200 outline-none focus:ring-2 focus:ring-amber-400"
+            >
+              <option value="all">All Categories</option>
+              <option value="men's clothing">Men's Clothing</option>
+              <option value="women's clothing">Women's Clothing</option>
+              <option value="jewelery">Jewelery</option>
+              <option value="electronics">Electronics</option>
+            </select>
+          </div>
         </div>
 
         {/* Products Count */}
