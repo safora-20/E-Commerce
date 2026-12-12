@@ -92,11 +92,15 @@ export function HeaderMainApp() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("name");
-    localStorage.removeItem("user");
-    localStorage.removeItem("profilePicture");
+    const confirmLogout = window.confirm("Are you sure you want to logout?");
 
-    navigate("/login");
+    if (confirmLogout) {
+      localStorage.removeItem("name");
+      localStorage.removeItem("user");
+      localStorage.removeItem("profilePicture");
+
+      navigate("/login");
+    }
   };
 
   return (

@@ -8,8 +8,6 @@ function Dashboard() {
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [profilePicture, setProfilePicture] = useState("");
-  const [products, setProducts] = useState([]);
-  const [loadingProducts, setLoadingProducts] = useState(true);
 
   useEffect(() => {
     const savedName = localStorage.getItem("name");
