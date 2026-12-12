@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import { useNavigate } from "react-router";
 
 export const Header = () => {
@@ -8,9 +8,15 @@ export const Header = () => {
 
       <div className="flex items-center gap-8">
         <div className="flex flex-row">
-          <Link
+          <NavLink
             to="/"
-            className="flex items-center gap-2 text-white hover:text-[#D4AF65] transition"
+            className={({ isActive }) =>
+              `flex items-center gap-2 transition ${
+                isActive
+                  ? "text-[#e7e1d5] font-bold bg-amber-600 py-2 px-6 rounded-lg text-center"
+                  : "text-white hover:text-[#D4AF65]"
+              }`
+            }
           >
             <svg
               className="w-6 h-6 text-[#D4AF65]"
@@ -20,20 +26,22 @@ export const Header = () => {
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
-              />
+              {/* path */}
             </svg>
             Home
-          </Link>
+          </NavLink>
         </div>
 
         <div className="flex flex-row">
-          <Link
+          <NavLink
             to="/products"
-            className="flex items-center gap-2 text-white hover:text-[#D4AF65] transition"
+            className={({ isActive }) =>
+              `flex items-center gap-2 transition ${
+                isActive
+                  ? "text-[#e7e1d5] font-bold bg-amber-600 py-2 px-6 rounded-lg text-center"
+                  : "text-white hover:text-[#D4AF65]"
+              }`
+            }
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -50,13 +58,19 @@ export const Header = () => {
               />
             </svg>
             Products
-          </Link>
+          </NavLink>
         </div>
 
         <div className="flex flex-row">
-          <Link
+          <NavLink
             to="/login"
-            className="flex items-center gap-2 text-white hover:text-[#D4AF65] transition"
+            className={({ isActive }) =>
+              `flex items-center gap-2 transition ${
+                isActive
+                  ? "text-[#e7e1d5] font-bold bg-amber-600 py-2 px-6 rounded-lg text-center"
+                  : "text-white hover:text-[#D4AF65]"
+              }`
+            }
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -73,15 +87,21 @@ export const Header = () => {
               />
             </svg>
             Login
-          </Link>
+          </NavLink>
         </div>
 
-        <Link
+        <NavLink
           to="/notFound"
-          className="text-white hover:text-[#D4AF65] transition"
+          className={({ isActive }) =>
+            `flex items-center gap-2 transition ${
+              isActive
+                ? "text-[#e7e1d5] font-bold bg-amber-600 py-2 px-6 rounded-lg text-center"
+                : "text-white hover:text-[#D4AF65]"
+            }`
+          }
         >
           Not Found
-        </Link>
+        </NavLink>
       </div>
     </nav>
   );
@@ -109,23 +129,23 @@ export function HeaderMainApp() {
 
       <nav>
         <ul className="flex flex-wrap items-center gap-4 md:gap-6">
-          <li>
+          <NavLink>
             <button
               onClick={() => navigate("/orders")}
               className="text-gray-300 hover:text-[#D4AF65] transition"
             >
               My Orders
             </button>
-          </li>
+          </NavLink>
 
-          <li>
+          <NavLink>
             <button
               onClick={() => navigate("/profile")}
               className="text-gray-300 hover:text-[#D4AF65] transition"
             >
               Profile
             </button>
-          </li>
+          </NavLink>
 
           <li>
             <button
