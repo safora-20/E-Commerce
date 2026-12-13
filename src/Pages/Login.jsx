@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 function Login() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -9,8 +12,7 @@ function Login() {
   });
 
   const [profilePicture, setProfilePicture] = useState("");
-
-  const navigate = useNavigate();
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,7 +29,7 @@ function Login() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file.");
+      setError("Please select an image file.");
       return;
     }
 
@@ -42,6 +44,7 @@ function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault();
+    setError("");
 
     if (
       formData.email === "admin@gmail.com" &&
@@ -51,16 +54,17 @@ function Login() {
       localStorage.setItem("user", formData.email);
       localStorage.setItem("profilePicture", profilePicture);
 
-      navigate("/dashboard");
+      const previousPage = location.state?.from?.pathname || "/dashboard";
+
+      navigate(previousPage, { replace: true });
     } else {
-      alert("Invalid email or password!");
+      setError("Invalid email or password!");
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#111111] px-4">
       <div className="w-full max-w-md bg-[#1C1C1C] border border-[#B08D45] rounded-2xl shadow-2xl p-8">
-        {/* Heading */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-[#D4AF65] mb-3">
             Welcome Back
@@ -69,9 +73,7 @@ function Login() {
           <p className="text-gray-400 text-sm">Login to your account</p>
         </div>
 
-        {/* Login Form */}
         <form onSubmit={handleLogin}>
-          {/* Profile Picture */}
           <div className="flex flex-col items-center mb-7">
             <label
               htmlFor="profilePicture"
@@ -85,18 +87,7 @@ function Login() {
                 />
               ) : (
                 <div className="w-32 h-32 rounded-full bg-gray-300 border-4 border-[#D4AF65] flex items-center justify-center shadow-lg">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-20 h-20 text-gray-500"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2ZM4 21a8 8 0 0 1 16 0H4Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  <span className="text-gray-500 text-5xl">👤</span>
                 </div>
               )}
 
@@ -120,11 +111,10 @@ function Login() {
             </p>
           </div>
 
-          {/* Full Name */}
           <div className="mb-5">
             <label
-              className="block text-[#D4AF65] text-sm font-semibold mb-2"
               htmlFor="name"
+              className="block text-[#D4AF65] text-sm font-semibold mb-2"
             >
               Full Name
             </label>
@@ -137,15 +127,14 @@ function Login() {
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
+              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65]"
             />
           </div>
 
-          {/* Email */}
           <div className="mb-5">
             <label
-              className="block text-[#D4AF65] text-sm font-semibold mb-2"
               htmlFor="email"
+              className="block text-[#D4AF65] text-sm font-semibold mb-2"
             >
               Email Address
             </label>
@@ -158,15 +147,14 @@ function Login() {
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
+              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65]"
             />
           </div>
 
-          {/* Password */}
-          <div className="mb-7">
+          <div className="mb-5">
             <label
-              className="block text-[#D4AF65] text-sm font-semibold mb-2"
               htmlFor="password"
+              className="block text-[#D4AF65] text-sm font-semibold mb-2"
             >
               Password
             </label>
@@ -179,20 +167,22 @@ function Login() {
               value={formData.password}
               onChange={handleChange}
               required
-              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65] transition"
+              className="w-full bg-[#111111] border border-gray-700 rounded-lg py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF65] focus:ring-1 focus:ring-[#D4AF65]"
             />
           </div>
 
-          {/* Login Button */}
+          {error && (
+            <p className="text-red-400 text-sm text-center mb-4">{error}</p>
+          )}
+
           <button
             type="submit"
-            className="w-full bg-[#D4AF65] hover:bg-[#B08D45] text-[#111111] font-bold py-3 rounded-lg transition duration-300 shadow-lg"
+            className="w-full bg-[#D4AF65] hover:bg-[#B08D45] text-[#111111] font-bold py-3 rounded-lg transition"
           >
             Sign In
           </button>
         </form>
 
-        {/* Footer */}
         <p className="text-center text-gray-500 text-xs mt-7">
           Welcome to our E-Commerce Store
         </p>

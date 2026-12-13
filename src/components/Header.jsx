@@ -10,6 +10,7 @@ export const Header = () => {
         <div className="flex flex-row">
           <NavLink
             to="/"
+            end
             className={({ isActive }) =>
               `flex items-center gap-2 transition ${
                 isActive
@@ -107,7 +108,6 @@ export const Header = () => {
   );
 };
 
-// The Protected Header
 export function HeaderMainApp() {
   const navigate = useNavigate();
 
@@ -123,29 +123,36 @@ export function HeaderMainApp() {
     }
   };
 
+  const navLinkClass = ({ isActive }) =>
+    `flex items-center gap-2 transition ${
+      isActive
+        ? "text-[#e7e1d5] font-bold bg-amber-600 py-2 px-6 rounded-lg"
+        : "text-white hover:text-[#D4AF65]"
+    }`;
+
   return (
     <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-10">
       <h1 className="text-4xl font-bold text-[#D4AF65]">Dashboard</h1>
 
       <nav>
         <ul className="flex flex-wrap items-center gap-4 md:gap-6">
-          <NavLink>
-            <button
-              onClick={() => navigate("/orders")}
-              className="text-gray-300 hover:text-[#D4AF65] transition"
-            >
+          <li>
+            <NavLink to="/orders" end className={navLinkClass}>
               My Orders
-            </button>
-          </NavLink>
+            </NavLink>
+          </li>
 
-          <NavLink>
-            <button
-              onClick={() => navigate("/profile")}
-              className="text-gray-300 hover:text-[#D4AF65] transition"
-            >
+          <li>
+            <NavLink to="/profile" end className={navLinkClass}>
               Profile
-            </button>
-          </NavLink>
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink to="/dashboard" end className={navLinkClass}>
+              Dashboard
+            </NavLink>
+          </li>
 
           <li>
             <button

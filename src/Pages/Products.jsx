@@ -37,6 +37,16 @@ const Products = () => {
     });
   }, [products, search, category]);
 
+  function myOrders(product) {
+    const savedOrders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const updatedOrders = [...savedOrders, product];
+
+    localStorage.setItem("orders", JSON.stringify(updatedOrders));
+
+    navigate("/orders");
+  }
+
   return (
     <div className="min-h-screen bg-gray-100">
       <Header />
@@ -134,8 +144,6 @@ const Products = () => {
                       ★ {product.rating?.rate}
                     </span>
                   </div>
-
-                  {/* View Details Button */}
                   <button
                     onClick={() =>
                       navigate(`/products/${product.id}`, {
@@ -145,6 +153,13 @@ const Products = () => {
                     className="w-full mt-5 bg-[#111111] hover:bg-[#B08D45] text-[#D4AF65] hover:text-black font-semibold py-3 rounded-lg transition duration-300"
                   >
                     View Details
+                  </button>
+
+                  <button
+                    onClick={() => myOrders(product)}
+                    className="w-full mt-3 bg-[#D4AF65] hover:bg-[#B08D45] text-black font-bold py-3 rounded-lg transition"
+                  >
+                    Order Now
                   </button>
                 </div>
               </div>
